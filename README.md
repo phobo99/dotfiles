@@ -26,7 +26,7 @@ This repo uses a small `bootstrap.sh` plus GNU Stow:
 - Installs Oh My Zsh, autosuggestions, and syntax highlighting; prompt is Starship.
 - Stows selected config directories into `$HOME`.
 - Installs VS Code and Cursor extensions from tracked lists.
-- Installs mise-managed runtimes and global JS tooling from `mise/.config/mise/config.toml`: Node 24.20.0, Bun 1.4.3, `pnpm` 10.19.0, Yarn 4.6.0, `eas-cli` 25, `vercel`, Claude Code, `agent-react-devtools`, and the `pi` coding agent.
+- Installs mise-managed runtimes and global JS tooling from `mise/.config/mise/config.toml`: Node 24.22.1, Bun 1.4.3, `pnpm` 10.19.0, Yarn 4.6.0, `eas-cli` 25, Claude Code, `agent-react-devtools`, and the `pi` coding agent (1.5.2).
 - Installs Vite+ (`vp`) 1.9.0 for builds only, with `vp env off` so it never manages Node or package managers.
 - Keeps non-TTY shells quiet so scripts and agents do not load prompt/plugin UI.
 - Keeps secrets, auth state, browser profiles, telemetry, logs, caches, and SQLite databases out of Git.
@@ -39,7 +39,7 @@ Core CLI:
 - `mise`, `direnv`, `watchman`, `cocoapods`, `rbenv`
 - `docker`, `docker-compose`, `colima`
 - `gh`, `gitleaks`, `scrcpy`, `rtk`, `emojify`
-- mise-managed Node 24.20.0, Bun 1.4.3, `pnpm` 10.19.0, Yarn 4.6.0, `eas-cli` 25, `vercel`, Claude Code, `agent-react-devtools`, and the `pi` coding agent
+- mise-managed Node 24.22.1, Bun 1.4.3, `pnpm` 10.19.0, Yarn 4.6.0, `eas-cli` 25, Claude Code, `agent-react-devtools`, and the `pi` coding agent (1.5.2)
 - Vite+ `vp` (official installer, build toolchain only)
 
 Applications:
@@ -116,7 +116,7 @@ The zsh config guards prompt and plugin loading so script and agent shells stay 
 
 4. Use mise for runtimes and global JS tooling
 
-mise (installed by Homebrew) owns Node, Bun, pnpm, Yarn, and global npm CLIs. The global pins live in `mise/.config/mise/config.toml`, stowed to `~/.config/mise/config.toml`; bootstrap runs `mise install` from it. `~/.zshrc` runs `eval "$(mise activate zsh)"` after `. "$HOME/.vite-plus/env"` so mise's Node wins, and `~/.zprofile` loads `mise activate zsh --shims` for login shells that skip `.zshrc` (IDEs, GUI apps, scripts).
+mise (installed by Homebrew) owns Node, Bun, pnpm, Yarn, and global npm CLIs. The global pins live in `mise/.config/mise/config.toml` and are meant to be stowed to `~/.config/mise/config.toml`; bootstrap runs `mise install` from it. On this machine the live file is currently a regular file, not the Stow symlink, so `mise use -g` edits the live copy only — copy those pins back into this repo (re-stow later if you want the symlink restored). `~/.zshrc` runs `eval "$(mise activate zsh)"` after `. "$HOME/.vite-plus/env"` so mise's Node wins, and `~/.zprofile` loads `mise activate zsh --shims` for login shells that skip `.zshrc` (IDEs, GUI apps, scripts).
 
 Per-project versions:
 
@@ -128,7 +128,7 @@ mise install                        # installs what the current directory's conf
 
 Use `mise.local.toml` for personal, uncommitted overrides. `mise install` only installs tools for configs that apply to the current directory (plus the global config).
 
-Update a global tool: `mise use -g npm:eas-cli@25`, then copy the change back into this repo (the stowed file is a symlink, so `mise use -g` edits the repo copy directly).
+Update a global tool: `mise use -g npm:eas-cli@25`, then copy the change back into this repo. That copy-back is required while `~/.config/mise/config.toml` is a regular file rather than the Stow symlink.
 
 Vite+ is used only as the build toolchain (`vp build`, `vp check`, `vp test`). Bootstrap installs it with `curl -fsSL https://vite.plus | VP_VERSION=1.9.0 bash` and runs `vp env off`. Use `vp upgrade` to update it and `vp migrate` per repo.
 
@@ -154,7 +154,7 @@ The script will:
 2. Install or update Oh My Zsh and zsh plugins (prompt is Starship, installed via Homebrew).
 3. Stow tracked config directories into `$HOME`.
 4. Restore VS Code and Cursor extensions.
-5. Install mise-managed Node, Bun, package managers, Expo, Vercel, and agent tooling (`mise install`).
+5. Install mise-managed Node, Bun, package managers, Expo, and agent tooling (`mise install`).
 6. Install Vite+ for builds and run `vp env off`.
 
 After install, check the development toolchain:
@@ -198,12 +198,12 @@ npx expo install expo-dev-client
 eas build:configure
 ```
 
-For Next.js projects on Vercel:
+For Next.js projects on Vercel (optional; Vercel CLI is not installed globally):
 
 ```sh
-vercel login
-vercel link
-vercel env pull .env.local
+npx vercel login
+npx vercel link
+npx vercel env pull .env.local
 pnpm dev
 ```
 

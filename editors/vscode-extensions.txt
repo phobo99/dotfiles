@@ -1,4 +1,5 @@
 adpyke.codesnap
+ai-engineer-coach.ai-engineer-coach
 anthropic.claude-code
 blazejkustra.react-compiler-marker
 christian-kohler.path-intellisense
@@ -17,6 +18,8 @@ ritwickdey.liveserver
 simonsiefke.svg-preview
 streetsidesoftware.code-spell-checker
 usernamehw.errorlens
+vitest.explorer
+voidzero.vite-plus-extension-pack
 wix.vscode-import-cost
 xabikos.reactsnippets
 zhuangtongfa.material-theme

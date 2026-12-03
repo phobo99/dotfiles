@@ -1,4 +1,6 @@
 adpyke.codesnap
+ai-engineer-coach.ai-engineer-coach
+anysphere.remote-containers
 anysphere.remote-ssh
 blazejkustra.react-compiler-marker
 christian-kohler.path-intellisense
@@ -11,6 +13,8 @@ formulahendry.auto-close-tag
 formulahendry.auto-rename-tag
 msjsdiag.vscode-react-native
 naumovs.color-highlight
+openai.chatgpt
+openai.codex-audio
 oxc.oxc-vscode
 pkief.material-icon-theme
 ritwickdey.liveserver

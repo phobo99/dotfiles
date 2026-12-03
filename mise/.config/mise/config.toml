@@ -1,12 +1,13 @@
-# Global mise toolchain (stowed to ~/.config/mise/config.toml).
-# Per-project pins belong in that repo's mise.toml (committed) or mise.local.toml (ignored).
+# Global mise toolchain (intended to be stowed to ~/.config/mise/config.toml).
+# On this machine the live file is currently a regular file, not the Stow symlink,
+# so copy pins back here after `mise use -g`. Per-project pins belong in that
+# repo's mise.toml (committed) or mise.local.toml (ignored).
 [tools]
 bun = "1.4.3"
-node = "24.20.0"
+node = "24.22.1"
 "npm:@anthropic-ai/claude-code" = "2.1.201"
-"npm:@earendil-works/pi-coding-agent" = "0.74.2"
+"npm:@earendil-works/pi-coding-agent" = "1.5.2"
 "npm:agent-react-devtools" = "0.4.0"
 "npm:eas-cli" = "25"
-"npm:vercel" = "latest"
 pnpm = "10.19.0"
 yarn = "4.6.0"
