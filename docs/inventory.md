@@ -64,7 +64,7 @@ Project pins seen: `bds-user-dashboard` node 24.19.0; `birdeye-mobile` pnpm 11.5
 
 ## Vite+
 
-- vp 1.2.0 at `~/.vite-plus` (build toolchain only, `vp env off`; keeps its own internal Node runtime)
+- vp 1.9.0 at `~/.vite-plus` (build toolchain only, `vp env off`; keeps its own internal Node runtime)
 
 ## Global npm
 

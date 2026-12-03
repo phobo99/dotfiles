@@ -35,7 +35,7 @@ Installed by mise in `bootstrap.sh` (`mise install` from `mise/.config/mise/conf
 
 Installed by the official Vite+ installer in `bootstrap.sh`:
 
-- Vite+ `vp` 1.2.0, build toolchain only; `vp env off` leaves Node and package managers to mise
+- Vite+ `vp` 1.9.0, build toolchain only; `vp env off` leaves Node and package managers to mise
 
 Shell environment:
 

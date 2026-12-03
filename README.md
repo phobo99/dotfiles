@@ -27,7 +27,7 @@ This repo uses a small `bootstrap.sh` plus GNU Stow:
 - Stows selected config directories into `$HOME`.
 - Installs VS Code and Cursor extensions from tracked lists.
 - Installs mise-managed runtimes and global JS tooling from `mise/.config/mise/config.toml`: Node 24.20.0, Bun 1.4.3, `pnpm` 10.19.0, Yarn 4.6.0, `eas-cli` 25, `vercel`, Claude Code, `agent-react-devtools`, and the `pi` coding agent.
-- Installs Vite+ (`vp`) 1.2.0 for builds only, with `vp env off` so it never manages Node or package managers.
+- Installs Vite+ (`vp`) 1.9.0 for builds only, with `vp env off` so it never manages Node or package managers.
 - Keeps non-TTY shells quiet so scripts and agents do not load prompt/plugin UI.
 - Keeps secrets, auth state, browser profiles, telemetry, logs, caches, and SQLite databases out of Git.
 
@@ -130,7 +130,7 @@ Use `mise.local.toml` for personal, uncommitted overrides. `mise install` only i
 
 Update a global tool: `mise use -g npm:eas-cli@25`, then copy the change back into this repo (the stowed file is a symlink, so `mise use -g` edits the repo copy directly).
 
-Vite+ is used only as the build toolchain (`vp build`, `vp check`, `vp test`). Bootstrap installs it with `curl -fsSL https://vite.plus | VP_VERSION=1.2.0 bash` and runs `vp env off`. Use `vp upgrade` to update it and `vp migrate` per repo.
+Vite+ is used only as the build toolchain (`vp build`, `vp check`, `vp test`). Bootstrap installs it with `curl -fsSL https://vite.plus | VP_VERSION=1.9.0 bash` and runs `vp env off`. Use `vp upgrade` to update it and `vp migrate` per repo.
 
 Claude Code note: when installed as `npm:@anthropic-ai/claude-code` under mise its native binary may be missing; bootstrap runs the package's `install.cjs` with `node` if `claude --version` fails.
 
