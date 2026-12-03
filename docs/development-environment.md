@@ -1,6 +1,6 @@
 # Development Environment
 
-Generated on 2026-07-04.
+Updated on 2026-12-03 (originally generated on 2026-07-04).
 
 Scope: default setup for React Native with Expo and Next.js development on macOS.
 
@@ -23,19 +23,18 @@ Installed by `Brewfile`:
 
 Installed by mise in `bootstrap.sh` (`mise install` from `mise/.config/mise/config.toml`):
 
-- Node 24.20.0
+- Node 24.22.1
 - Bun 1.4.3
 - pnpm 10.19.0
 - Yarn 4.6.0
 - eas-cli 25
-- vercel
 - @anthropic-ai/claude-code 2.1.201 (bootstrap runs its `install.cjs` if the native binary is missing)
 - agent-react-devtools 0.4.0
-- @earendil-works/pi-coding-agent 0.74.2
+- @earendil-works/pi-coding-agent 1.5.2
 
 Installed by the official Vite+ installer in `bootstrap.sh`:
 
-- Vite+ `vp` 1.2.0, build toolchain only; `vp env off` leaves Node and package managers to mise
+- Vite+ `vp` 1.9.0, build toolchain only; `vp env off` leaves Node and package managers to mise
 
 Shell environment:
 
@@ -60,7 +59,7 @@ Next.js:
 
 - Next.js currently requires Node 20.9 or newer; Node 24 satisfies this.
 - pnpm is the default package manager for this setup.
-- Vercel CLI is useful for project linking, environment inspection, local deployment parity, logs, and deployments.
+- Vercel CLI is no longer a global mise pin on this machine; add it back or use `npx vercel` when a project needs it.
 - Browser coverage includes Chromium-based browsers and Zen for Firefox-family checks.
 
 Security and local environment hygiene:
@@ -79,7 +78,7 @@ Run:
 
 This checks:
 
-- Node, pnpm, Vercel CLI, and direnv
+- Node, pnpm, and direnv
 - EAS CLI, Java, Watchman, CocoaPods, ADB, and Android emulator
 - `JAVA_HOME`, `ANDROID_HOME`, and Android SDK paths
 - Xcode selection and `xcodebuild`
@@ -186,11 +185,11 @@ npx expo install expo-dev-client
 eas build:configure
 ```
 
-Next.js / Vercel:
+Next.js / Vercel (optional; Vercel CLI is not installed globally):
 
 ```sh
-vercel login
-vercel --version
+npx vercel login
+npx vercel --version
 ```
 
 Use project-local dependencies for framework tooling:

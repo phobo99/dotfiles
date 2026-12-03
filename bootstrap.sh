@@ -95,7 +95,7 @@ if [[ -n "$claude_pkg" ]]; then
 fi
 
 # --- Vite+: build toolchain only (Node/package managers stay with mise) -------
-VITE_PLUS_VERSION="${VITE_PLUS_VERSION:-1.2.0}"
+VITE_PLUS_VERSION="${VITE_PLUS_VERSION:-1.9.0}"
 if [[ ! -x "$HOME/.vite-plus/bin/vp" ]]; then
   curl -fsSL https://vite.plus | VP_VERSION="$VITE_PLUS_VERSION" bash
 fi
