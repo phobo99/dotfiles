@@ -60,7 +60,11 @@ dotfiles/
 |-- bootstrap.sh                         # Main setup script
 |-- Brewfile                             # Homebrew formulae and casks
 |-- .gitignore                           # Secret, auth, cache, and generated-state ignores
+|-- agents/
+|   `-- sync-skills.sh                   # Link skills from github.com/phobo99/skills
+|-- CHANGELOG.md                         # Dated record of what changed and why
 |-- scripts/
+|   |-- check-drift.sh                   # Read-only machine vs repo report (bootstrap.sh --check)
 |   |-- check-secrets.sh                 # Fast pre-push secret pattern scan
 |   |-- check-dev-env.sh                 # React Native/Expo/Next.js environment check
 |   `-- install-editor-extensions.sh     # VS Code and Cursor extension restore
@@ -138,15 +142,53 @@ Claude Code note: when installed as `npm:@anthropic-ai/claude-code` under mise i
 
 Codex, Claude, and opencode configs are portable, but their auth/session files are not. Permission-heavy agent settings should be reviewed after every new-machine restore.
 
+## Agent Skills
+
+Personal agent skills live in a sibling repository,
+**[phobo99/skills](https://github.com/phobo99/skills)**, not in this repo.
+This repo only owns the script that installs them:
+
+```sh
+./agents/sync-skills.sh            # clone or fast-forward, then link every skill
+./agents/sync-skills.sh --status   # show where each skill link points
+./agents/sync-skills.sh --unlink   # remove only the links this script created
+```
+
+- The skills repo is cloned to `~/.local/share/agent-skills` and kept in sync
+  with `git pull --ff-only` (a dirty checkout is refused, never overwritten).
+- Each skill gets one symlink in `~/.agents/skills` (Codex, OpenCode, Pi,
+  Cursor) and one in `~/.claude/skills` (Claude Code; respects
+  `CLAUDE_CONFIG_DIR`).
+- Existing directories and links the script did not create are reported and
+  left alone. Links to skills deleted upstream are removed on the next sync.
+- Edit skill content in the skills repo, push it, then run the sync on each
+  machine. `bootstrap.sh` runs the sync at the end; a failure there only
+  prints a warning.
+
 ## Usage
 
 ### Quick Start
 
 ```sh
-git clone <your-repo-url> ~/dotfiles
+git clone https://github.com/phobo99/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-./bootstrap.sh
+./bootstrap.sh            # new Mac only
 ```
+
+`bootstrap.sh` is for a **new** Mac. On a Mac that is already provisioned it
+refuses to run, so a daily-driver machine (which may have more than the repo)
+is never reset by accident:
+
+| Command | Use |
+|---|---|
+| `./bootstrap.sh` | First-time setup. Writes `~/.config/dotfiles/provisioned` when done. |
+| `./bootstrap.sh --check` | Read-only drift report (`scripts/check-drift.sh`). Safe on any machine. |
+| `./bootstrap.sh --force` | Deliberate full re-run on a provisioned Mac. Backs up conflicting files; `brew bundle --no-upgrade`. |
+
+On the main Mac, fix drift one item at a time instead (`brew install <name>`,
+`stow --target "$HOME" --no-folding <package>`, `mise install`) and record it
+in [CHANGELOG.md](CHANGELOG.md). The [`dotfiles-keeper`](https://github.com/phobo99/skills/tree/main/dotfiles-keeper)
+agent skill does exactly that.
 
 The script will:
 
@@ -156,6 +198,7 @@ The script will:
 4. Restore VS Code and Cursor extensions.
 5. Install mise-managed Node, Bun, package managers, Expo, and agent tooling (`mise install`).
 6. Install Vite+ for builds and run `vp env off`.
+7. Write the provisioned marker, then link personal agent skills from [phobo99/skills](https://github.com/phobo99/skills) (`agents/sync-skills.sh`).
 
 After install, check the development toolchain:
 
@@ -165,12 +208,17 @@ After install, check the development toolchain:
 
 ### Daily Usage
 
-After changing setup files:
+After installing or changing something on this Mac, or editing setup files:
 
 ```sh
-./bootstrap.sh
+./bootstrap.sh --check          # what differs between this Mac and the repo
+# capture machine changes into Brewfile / mise / editors / stow packages,
+# or apply repo changes one item at a time
 ./scripts/check-dev-env.sh
 ```
+
+Every change to the repo gets a line in [CHANGELOG.md](CHANGELOG.md) under
+today's date: what changed and why.
 
 Before committing or pushing:
 
