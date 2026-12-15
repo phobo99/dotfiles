@@ -4,13 +4,58 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
+usage() {
+  cat <<'EOF'
+Usage: ./bootstrap.sh [--check | --force | --help]
+
+  (no flag)  First-time setup of a new Mac. Refuses to run on a Mac that is
+             already provisioned, so a daily-driver machine is never reset
+             to the repo's state by accident.
+  --check    Read-only drift report (scripts/check-drift.sh). Safe anywhere.
+  --force    Run the full setup even on a provisioned Mac. Conflicting real
+             files are moved to *.bak-<timestamp>; Homebrew installs what is
+             missing without upgrading what is already there.
+EOF
+}
+
+MARKER="$HOME/.config/dotfiles/provisioned"
+force=0
+case "${1:-}" in
+  '') ;;
+  --check) exec "$ROOT/scripts/check-drift.sh" ;;
+  --force) force=1 ;;
+  -h|--help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+# A Mac counts as provisioned when a previous bootstrap left the marker, or
+# when ~/.zshrc is already the Stow link into this repo.
+is_provisioned() {
+  [[ -f "$MARKER" ]] && return 0
+  [[ -L "$HOME/.zshrc" && "$(readlink "$HOME/.zshrc")" == *"zsh/.zshrc" ]] && return 0
+  return 1
+}
+
+if is_provisioned && [[ $force -eq 0 ]]; then
+  cat >&2 <<EOF
+This Mac is already provisioned; bootstrap.sh will not run.
+
+  See what differs:   ./bootstrap.sh --check
+  Apply one item:     brew install <name> | stow --target "\$HOME" --no-folding <package> | mise install
+  Full re-run:        ./bootstrap.sh --force   (only if you really mean it)
+EOF
+  exit 1
+fi
+# --- end of provisioning guard ------------------------------------------------
+
 if ! command -v brew >/dev/null 2>&1; then
   echo "Homebrew is required. Install it from https://brew.sh, then rerun this script."
   exit 1
 fi
 
 brew analytics off >/dev/null 2>&1 || true
-brew bundle --file "$ROOT/Brewfile"
+# --no-upgrade: install what is missing, never upgrade what is already there.
+brew bundle --no-upgrade --file "$ROOT/Brewfile"
 
 if [[ -x /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -112,5 +157,11 @@ eas --version
 vercel --version
 claude --version
 "$HOME/.vite-plus/bin/vp" --version || true
+
+# --- Agent skills: github.com/phobo99/skills ----------------------------------
+"$ROOT/agents/sync-skills.sh" || echo "Skill sync failed; rerun ./agents/sync-skills.sh later."
+
+mkdir -p "$(dirname "$MARKER")"
+printf 'date=%s\ncommit=%s\n' "$(date +%Y-%m-%d)" "$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)" > "$MARKER"
 
 echo "Dotfiles installed. Restart your terminal to load the new shell."

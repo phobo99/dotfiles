@@ -1,0 +1,68 @@
+# Changelog
+
+What changed in this setup and why, newest first. One dated section per day
+of changes; group lines under **Added**, **Changed**, **Removed** or **Fixed**.
+Git history has the diffs; this file has the intent.
+
+Record machine-only decisions here too (things deliberately left out of the
+repo), so a future restore does not wonder whether they were forgotten.
+
+## 2026-12-15
+
+### Added
+- `git` (brew): a standalone git at `/opt/homebrew/bin/git`. The Apple `/usr/bin/git` is a shim into Xcode, which the `claude plugin eval` sandbox cannot read, so agent runs inside evals had no working git. Now first on PATH; `~/.gitconfig` and the `osxkeychain` credential helper work as before.
+
+## 2026-12-14
+
+### Added
+- `agents/sync-skills.sh`: clone [phobo99/skills](https://github.com/phobo99/skills) to `~/.local/share/agent-skills` and link each skill into `~/.claude/skills` and `~/.agents/skills`; never replaces links it did not create.
+- `scripts/check-drift.sh` and `./bootstrap.sh --check`: read-only report of how this Mac differs from the repo (Stow links, Brewfile, mise, editor extensions, uncommitted changes).
+- `CHANGELOG.md` (this file), seeded from git history.
+
+### Changed
+- `bootstrap.sh` refuses to run on an already provisioned Mac (marker file at `~/.config/dotfiles/provisioned`, or `~/.zshrc` already linked into this repo). Use `--force` for a deliberate full re-run.
+- `bootstrap.sh` runs `brew bundle --no-upgrade`, so a re-run installs missing packages without upgrading everything else.
+- `bootstrap.sh` writes the provisioned marker after a successful run, and syncs agent skills at the end (a failure there only warns).
+- `~/.claude/CLAUDE.md` on the main Mac is now the Stow link to `claude/.claude/CLAUDE.md` (the repo version, with the "Global agent guidance" section, is canonical).
+
+## 2026-12-12
+
+### Changed
+- Turn on Claude Code's experimental Code Mode.
+
+## 2026-12-03
+
+### Changed
+- Pin the official Vite+ installer to 1.9.0; Vite+ is the build toolchain only (`vp env off`).
+- Sync the Mac's current toolchain into the repo (Brewfile, mise pins, inventory).
+
+## 2026-10-16
+
+### Changed
+- Migrate Node tooling from Volta to mise (Node, Bun, pnpm, Yarn and global CLIs pinned in `mise/.config/mise/config.toml`).
+
+## 2026-07-06
+
+### Added
+- fzf preview and Brewfile-managed VS Code extensions.
+- opencode CLI.
+
+### Changed
+- Replace Powerlevel10k with Starship; custom OS icon, stash count, and status / command duration on line 1.
+- Sync editor and tool config drift back into the repo.
+
+### Fixed
+- New-tab prompt confusion and PATH / plugin gaps in zsh.
+- Missing Nerd Font glyphs, via a symbols fallback font.
+- Volta / Homebrew PATH precedence.
+
+## 2026-07-04
+
+### Added
+- Initial lean, reproducible macOS developer setup: Brewfile, GNU Stow packages, `bootstrap.sh`.
+- Node toolchain, Claude Code, Android tooling for React Native / Expo.
+- Ghostty (baseline terminal) with tracked settings, Raycast, daily browser and communication apps.
+- VS Code and Cursor setup, with extension lists kept outside Stow packages.
+
+### Changed
+- Restore the full zsh prompt stack; handle an existing Oh My Zsh directory during bootstrap.
