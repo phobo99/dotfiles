@@ -7,6 +7,11 @@ Git history has the diffs; this file has the intent.
 Record machine-only decisions here too (things deliberately left out of the
 repo), so a future restore does not wonder whether they were forgotten.
 
+## 2026-12-15
+
+### Added
+- `git` (brew): a standalone git at `/opt/homebrew/bin/git`. The Apple `/usr/bin/git` is a shim into Xcode, which the `claude plugin eval` sandbox cannot read, so agent runs inside evals had no working git. Now first on PATH; `~/.gitconfig` and the `osxkeychain` credential helper work as before.
+
 ## 2026-12-14
 
 ### Added
