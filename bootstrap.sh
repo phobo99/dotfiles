@@ -89,6 +89,11 @@ install_or_update_git_repo "https://github.com/zsh-users/zsh-syntax-highlighting
 
 packages=(zsh git ghostty vscode cursor codex claude opencode starship mise)
 
+# Keep machine-specific trust state out of the tracked Codex config
+# (see .gitattributes and scripts/codex-config-clean.sh).
+git -C "$ROOT" config filter.codex-config.clean scripts/codex-config-clean.sh
+git -C "$ROOT" config filter.codex-config.required true
+
 # Stow refuses to replace real files. Back up any real (non-symlink) target
 # that a package wants to own, e.g. a hand-edited ~/.zshrc or a
 # ~/.config/mise/config.toml written by `mise use -g` before the link existed.

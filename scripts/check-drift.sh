@@ -93,6 +93,11 @@ check_editor code editors/vscode-extensions.txt
 check_editor cursor editors/cursor-extensions.txt
 
 section "Repository"
+if [[ "$(git config --get filter.codex-config.clean)" == "scripts/codex-config-clean.sh" ]]; then
+  note "codex-config clean filter configured"
+else
+  flag "codex-config clean filter missing: git config filter.codex-config.clean scripts/codex-config-clean.sh"
+fi
 if [[ -n "$(git status --porcelain)" ]]; then
   flag "uncommitted changes:"
   git status --short | sed 's/^/      /'
