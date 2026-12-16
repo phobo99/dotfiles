@@ -74,7 +74,7 @@ Tracked in `Brewfile` but not currently installed:
 
 ## mise Toolchain
 
-Updated 2026-12-03. Source: live `~/.config/mise/config.toml` (a regular file, not the Stow symlink). Repo copy: `mise/.config/mise/config.toml`.
+Updated 2026-12-03. Source: `mise/.config/mise/config.toml`, stowed to `~/.config/mise/config.toml` since 2026-12-16.
 
 - node 24.22.1
 - bun 1.4.3

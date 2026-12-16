@@ -1,7 +1,6 @@
-# Global mise toolchain (intended to be stowed to ~/.config/mise/config.toml).
-# On this machine the live file is currently a regular file, not the Stow symlink,
-# so copy pins back here after `mise use -g`. Per-project pins belong in that
-# repo's mise.toml (committed) or mise.local.toml (ignored).
+# Global mise toolchain, stowed to ~/.config/mise/config.toml, so `mise use -g`
+# edits this file directly. Per-project pins belong in that repo's mise.toml
+# (committed) or mise.local.toml (ignored).
 [tools]
 bun = "1.4.3"
 node = "24.22.1"

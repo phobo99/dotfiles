@@ -16,6 +16,7 @@ repo), so a future restore does not wonder whether they were forgotten.
 - `bootstrap.sh`: also set `filter.codex-config.smudge cat`; with `required true` and no smudge, git refused to check out `codex/.codex/config.toml`.
 
 ### Changed
+- `~/.config/mise/config.toml` is now the Stow link to `mise/.config/mise/config.toml` (the old real file had the same pins; backed up as `config.toml.bak-<timestamp>`), so `mise use -g` changes show up in `git diff` without copying back. README, inventory and the config comment updated.
 - `codex/.codex/config.toml`: capture the config Codex is using on this Mac (model `gpt-6.2-sol`, low reasoning effort, the slimmer argent rules and its newer tool approvals, the ponytail and Figma plugins); the previously tracked trusted-project paths are dropped by the new filter.
 
 ### Removed
