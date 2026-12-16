@@ -120,7 +120,7 @@ The zsh config guards prompt and plugin loading so script and agent shells stay 
 
 4. Use mise for runtimes and global JS tooling
 
-mise (installed by Homebrew) owns Node, Bun, pnpm, Yarn, and global npm CLIs. The global pins live in `mise/.config/mise/config.toml` and are meant to be stowed to `~/.config/mise/config.toml`; bootstrap runs `mise install` from it. On this machine the live file is currently a regular file, not the Stow symlink, so `mise use -g` edits the live copy only — copy those pins back into this repo (re-stow later if you want the symlink restored). `~/.zshrc` runs `eval "$(mise activate zsh)"` after `. "$HOME/.vite-plus/env"` so mise's Node wins, and `~/.zprofile` loads `mise activate zsh --shims` for login shells that skip `.zshrc` (IDEs, GUI apps, scripts).
+mise (installed by Homebrew) owns Node, Bun, pnpm, Yarn, and global npm CLIs. The global pins live in `mise/.config/mise/config.toml` and are stowed to `~/.config/mise/config.toml`, so `mise use -g` edits the repo file directly; bootstrap runs `mise install` from it. `~/.zshrc` runs `eval "$(mise activate zsh)"` after `. "$HOME/.vite-plus/env"` so mise's Node wins, and `~/.zprofile` loads `mise activate zsh --shims` for login shells that skip `.zshrc` (IDEs, GUI apps, scripts).
 
 Per-project versions:
 
@@ -132,7 +132,7 @@ mise install                        # installs what the current directory's conf
 
 Use `mise.local.toml` for personal, uncommitted overrides. `mise install` only installs tools for configs that apply to the current directory (plus the global config).
 
-Update a global tool: `mise use -g npm:eas-cli@25`, then copy the change back into this repo. That copy-back is required while `~/.config/mise/config.toml` is a regular file rather than the Stow symlink.
+Update a global tool: `mise use -g npm:eas-cli@25`, then review `git diff` and record it in `CHANGELOG.md`.
 
 Vite+ is used only as the build toolchain (`vp build`, `vp check`, `vp test`). Bootstrap installs it with `curl -fsSL https://vite.plus | VP_VERSION=1.9.0 bash` and runs `vp env off`. Use `vp upgrade` to update it and `vp migrate` per repo.
 
