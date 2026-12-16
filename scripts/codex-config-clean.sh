@@ -10,6 +10,7 @@
 #
 # Enabled per clone (bootstrap.sh does this):
 #   git config filter.codex-config.clean scripts/codex-config-clean.sh
+#   git config filter.codex-config.smudge cat
 #   git config filter.codex-config.required true
 set -euo pipefail
 

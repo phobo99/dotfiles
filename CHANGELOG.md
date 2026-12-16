@@ -12,6 +12,9 @@ repo), so a future restore does not wonder whether they were forgotten.
 ### Added
 - `scripts/codex-config-clean.sh` + `.gitattributes`: a git clean filter that strips `[projects."<path>"]` and `[hooks.state."<path>"]` tables from `codex/.codex/config.toml`, so local paths stay out of this public repo while the live config keeps its trust entries. `bootstrap.sh` enables it per clone and `check-drift.sh` flags it when missing.
 
+### Fixed
+- `bootstrap.sh`: also set `filter.codex-config.smudge cat`; with `required true` and no smudge, git refused to check out `codex/.codex/config.toml`.
+
 ### Changed
 - `codex/.codex/config.toml`: capture the config Codex is using on this Mac (model `gpt-6.2-sol`, low reasoning effort, the slimmer argent rules and its newer tool approvals, the ponytail and Figma plugins); the previously tracked trusted-project paths are dropped by the new filter.
 
