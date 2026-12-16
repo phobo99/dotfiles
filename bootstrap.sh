@@ -92,6 +92,7 @@ packages=(zsh git ghostty vscode cursor codex claude opencode starship mise)
 # Keep machine-specific trust state out of the tracked Codex config
 # (see .gitattributes and scripts/codex-config-clean.sh).
 git -C "$ROOT" config filter.codex-config.clean scripts/codex-config-clean.sh
+git -C "$ROOT" config filter.codex-config.smudge cat
 git -C "$ROOT" config filter.codex-config.required true
 
 # Stow refuses to replace real files. Back up any real (non-symlink) target
