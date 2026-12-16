@@ -1,0 +1,2 @@
+# Strip machine-specific trust state from the Codex config; see scripts/codex-config-clean.sh.
+codex/.codex/config.toml filter=codex-config
