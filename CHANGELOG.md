@@ -18,6 +18,9 @@ repo), so a future restore does not wonder whether they were forgotten.
 ### Changed
 - `codex/.codex/config.toml`: capture the config Codex is using on this Mac (model `gpt-6.2-sol`, low reasoning effort, the slimmer argent rules and its newer tool approvals, the ponytail and Figma plugins); the previously tracked trusted-project paths are dropped by the new filter.
 
+### Removed
+- `claude/.claude/settings.json`: Superpowers Claude Code plugin (`superpowers@superpowers-marketplace`) and its marketplace `obra/superpowers-marketplace`; no longer used.
+
 ## 2026-12-15
 
 ### Added
