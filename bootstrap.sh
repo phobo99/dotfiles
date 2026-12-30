@@ -133,18 +133,6 @@ eval "$(mise activate bash --shims)"
 mise install --yes
 mise reshim
 
-# Claude Code installed via npm under mise needs its native binary placed by
-# its own install script (postinstall does not run reliably under mise).
-claude_pkg="$(mise where npm:@anthropic-ai/claude-code 2>/dev/null || true)"
-if [[ -n "$claude_pkg" ]]; then
-  claude_install="$(find "$claude_pkg" -path '*/@anthropic-ai/claude-code/install.cjs' -print -quit 2>/dev/null || true)"
-  if [[ -n "$claude_install" ]] && ! claude --version >/dev/null 2>&1; then
-    echo "Fixing Claude Code native binary via $claude_install"
-    (cd "$(dirname "$claude_install")" && node install.cjs) || echo "Claude Code install.cjs failed; run it manually."
-    mise reshim
-  fi
-fi
-
 # --- Vite+: build toolchain only (Node/package managers stay with mise) -------
 VITE_PLUS_VERSION="${VITE_PLUS_VERSION:-1.9.0}"
 if [[ ! -x "$HOME/.vite-plus/bin/vp" ]]; then

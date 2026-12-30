@@ -33,6 +33,7 @@ brew "mole"
 brew "xcodesorg/made/xcodes"
 
 # Apps currently installed through Homebrew Cask.
+cask "claude-code@latest"
 cask "codex"
 cask "steipete/tap/codexbar"
 cask "android-platform-tools"

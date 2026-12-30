@@ -7,6 +7,15 @@ Git history has the diffs; this file has the intent.
 Record machine-only decisions here too (things deliberately left out of the
 repo), so a future restore does not wonder whether they were forgotten.
 
+## 2026-12-29
+
+### Changed
+- Claude Code now comes from the Homebrew cask `claude-code@latest` instead of npm: one install instead of three (global npm in node 24.22.1 and 24.16.0, plus the mise pin 2.1.201), and the process is named `claude` instead of the npm package's `claude.exe`. Brewfile, README and docs updated.
+
+### Removed
+- `mise/.config/mise/config.toml`: the `npm:@anthropic-ai/claude-code` pin, replaced by the cask.
+- `bootstrap.sh`: the `install.cjs` workaround for the npm build's missing native binary; the cask ships the binary itself.
+
 ## 2026-12-16
 
 ### Added

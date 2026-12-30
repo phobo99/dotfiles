@@ -18,6 +18,7 @@ Installed by `Brewfile`:
 - gitleaks
 - Expo Orbit
 - VS Code and Cursor
+- Claude Code (cask `claude-code@latest`)
 - Chrome, Brave, and Zen for browser testing
 - Proxyman and ngrok for network debugging
 
@@ -28,7 +29,6 @@ Installed by mise in `bootstrap.sh` (`mise install` from `mise/.config/mise/conf
 - pnpm 10.19.0
 - Yarn 4.6.0
 - eas-cli 25
-- @anthropic-ai/claude-code 2.1.201 (bootstrap runs its `install.cjs` if the native binary is missing)
 - agent-react-devtools 0.4.0
 - @earendil-works/pi-coding-agent 1.5.2
 
