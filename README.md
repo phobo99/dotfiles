@@ -26,7 +26,7 @@ This repo uses a small `bootstrap.sh` plus GNU Stow:
 - Installs Oh My Zsh, autosuggestions, and syntax highlighting; prompt is Starship.
 - Stows selected config directories into `$HOME`.
 - Installs VS Code and Cursor extensions from tracked lists.
-- Installs mise-managed runtimes and global JS tooling from `mise/.config/mise/config.toml`: Node 24.22.1, Bun 1.4.3, `pnpm` 10.19.0, Yarn 4.6.0, `eas-cli` 25, Claude Code, `agent-react-devtools`, and the `pi` coding agent (1.5.2).
+- Installs mise-managed runtimes and global JS tooling from `mise/.config/mise/config.toml`: Node 24.22.1, Bun 1.4.3, `pnpm` 10.19.0, Yarn 4.6.0, `eas-cli` 25, `agent-react-devtools`, and the `pi` coding agent (1.5.2).
 - Installs Vite+ (`vp`) 1.9.0 for builds only, with `vp env off` so it never manages Node or package managers.
 - Keeps non-TTY shells quiet so scripts and agents do not load prompt/plugin UI.
 - Keeps secrets, auth state, browser profiles, telemetry, logs, caches, and SQLite databases out of Git.
@@ -39,13 +39,13 @@ Core CLI:
 - `mise`, `direnv`, `watchman`, `cocoapods`, `rbenv`
 - `docker`, `docker-compose`, `colima`
 - `gh`, `gitleaks`, `scrcpy`, `rtk`, `emojify`
-- mise-managed Node 24.22.1, Bun 1.4.3, `pnpm` 10.19.0, Yarn 4.6.0, `eas-cli` 25, Claude Code, `agent-react-devtools`, and the `pi` coding agent (1.5.2)
+- mise-managed Node 24.22.1, Bun 1.4.3, `pnpm` 10.19.0, Yarn 4.6.0, `eas-cli` 25, `agent-react-devtools`, and the `pi` coding agent (1.5.2)
 - Vite+ `vp` (official installer, build toolchain only)
 
 Applications:
 
 - Development: VS Code, Cursor, Android Studio, Android Platform Tools, Zulu JDK 17
-- Terminal and agents: Ghostty, Codex, CodexBar
+- Terminal and agents: Ghostty, Claude Code, Codex, CodexBar
 - Browsers: Chrome, Brave, Zen
 - Network/debugging: Proxyman, Cloudflare WARP, ngrok
 - Expo: Expo Orbit
@@ -136,7 +136,7 @@ Update a global tool: `mise use -g npm:eas-cli@25`, then review `git diff` and r
 
 Vite+ is used only as the build toolchain (`vp build`, `vp check`, `vp test`). Bootstrap installs it with `curl -fsSL https://vite.plus | VP_VERSION=1.9.0 bash` and runs `vp env off`. Use `vp upgrade` to update it and `vp migrate` per repo.
 
-Claude Code note: when installed as `npm:@anthropic-ai/claude-code` under mise its native binary may be missing; bootstrap runs the package's `install.cjs` with `node` if `claude --version` fails.
+Claude Code comes from the Homebrew cask `claude-code@latest`, not npm or mise. Update it with `brew upgrade --cask claude-code@latest`.
 
 5. Treat agent configs as sensitive operational config
 

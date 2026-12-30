@@ -52,6 +52,7 @@ Tracked in `Brewfile` but not currently installed:
 - android-studio
 - brave-browser
 - cloudflare-warp
+- claude-code@latest (CLI; replaced the npm installs on 2026-12-29)
 - codex (CLI; Homebrew cask, not a `/Applications` app)
 - steipete/tap/codexbar
 - font-sf-mono-nerd-font-ligaturized
@@ -81,7 +82,6 @@ Updated 2026-12-03. Source: `mise/.config/mise/config.toml`, stowed to `~/.confi
 - pnpm 10.19.0
 - yarn 4.6.0
 - npm:eas-cli 25
-- npm:@anthropic-ai/claude-code 2.1.201
 - npm:agent-react-devtools 0.4.0
 - npm:@earendil-works/pi-coding-agent 1.5.2
 

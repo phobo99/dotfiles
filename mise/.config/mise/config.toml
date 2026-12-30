@@ -4,7 +4,6 @@
 [tools]
 bun = "1.4.3"
 node = "24.22.1"
-"npm:@anthropic-ai/claude-code" = "2.1.201"
 "npm:@earendil-works/pi-coding-agent" = "1.5.2"
 "npm:agent-react-devtools" = "0.4.0"
 "npm:eas-cli" = "25"
